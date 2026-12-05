@@ -1,0 +1,37 @@
+# Python virtual environments
+venv/
+.venv/
+python_api/venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+database/
+python_api/database/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# macOS files
+.DS_Store
+
+# Logs
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# Training datasets
+python_api/data/
+
+# Old application backups
+python_api/app_backup*.py
