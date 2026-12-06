@@ -1,4 +1,4 @@
-
+ 
 <?php
 $pageTitle = 'Dashboard';
 $activePage = 'dashboard';
@@ -6,12 +6,7 @@ $activePage = 'dashboard';
 include 'includes/header.php';
 include 'includes/sidebar.php';
 
-/*
-|--------------------------------------------------------------------------
-| Model Evaluation Results
-|--------------------------------------------------------------------------
-| Final test results of the selected CatBoostClassifier model.
-*/
+/* Model Evaluation Results */
 $metrics = [
     [
         'name' => 'Precision',
@@ -43,12 +38,7 @@ $metrics = [
     ],
 ];
 
-/*
-|--------------------------------------------------------------------------
-| API Connection Check
-|--------------------------------------------------------------------------
-| Checks whether the Flask API root endpoint is reachable.
-*/
+/* Flask API Connection Check */
 $apiUrl = 'http://127.0.0.1:5000/';
 
 $apiStatus = 'Unavailable';
@@ -80,12 +70,11 @@ if ($apiResponse !== false) {
         $apiMessage = 'API responded, but its status could not be confirmed.';
     }
 }
-
 ?>
 
 <div class="page-content">
 
-    <!-- PAGE INTRODUCTION -->
+    <!-- HERO SECTION -->
     <section class="hero-section content-section">
 
         <div class="hero-content">
@@ -110,11 +99,124 @@ if ($apiResponse !== false) {
 
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-            <div class="hero-shield">🔒</div>
-            <div class="hero-orbit orbit-one"></div>
-            <div class="hero-orbit orbit-two"></div>
-        </div>
+         
+<div class="hero-visual bank-visual" aria-hidden="true">
+
+    <div class="bank-glow"></div>
+
+    <div class="bank-orbit bank-orbit-one"></div>
+    <div class="bank-orbit bank-orbit-two"></div>
+
+    <svg class="bank-illustration"
+         viewBox="0 0 320 220"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+            <linearGradient id="bankNeon" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#42d9e8"/>
+                <stop offset="55%" stop-color="#3995ff"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+
+            <linearGradient id="bankGlass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#173d69"/>
+                <stop offset="100%" stop-color="#091a31"/>
+            </linearGradient>
+
+            <filter id="bankGlow">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+        </defs>
+
+        <!-- Bank roof -->
+        <path d="M30 76 L125 27 L220 76 Z"
+              fill="url(#bankGlass)"
+              stroke="url(#bankNeon)"
+              stroke-width="3"
+              filter="url(#bankGlow)"/>
+
+        <path d="M43 75 H207"
+              stroke="#42d9e8"
+              stroke-width="3"/>
+
+        <!-- Bank building -->
+        <rect x="43" y="78" width="164" height="105"
+              rx="5"
+              fill="url(#bankGlass)"
+              stroke="#3995ff"
+              stroke-width="2"/>
+
+        <!-- Columns -->
+        <g stroke="url(#bankNeon)" stroke-width="5" fill="none">
+            <path d="M65 91 V165"/>
+            <path d="M96 91 V165"/>
+            <path d="M127 91 V165"/>
+            <path d="M158 91 V165"/>
+            <path d="M189 91 V165"/>
+        </g>
+
+        <!-- Building base -->
+        <path d="M31 183 H220 M24 193 H228"
+              stroke="#42d9e8"
+              stroke-width="4"
+              stroke-linecap="round"/>
+
+        <!-- Bank sign -->
+        <rect x="85" y="52" width="82" height="19"
+              rx="5"
+              fill="#071b34"
+              stroke="#42d9e8"/>
+
+        <text x="126" y="66"
+              fill="#e8fbff"
+              font-size="12"
+              text-anchor="middle"
+              font-weight="bold">BANK</text>
+
+        <!-- Security shield -->
+        <path d="M239 53 L278 68 V112
+                 C278 143 258 160 239 170
+                 C220 160 200 143 200 112
+                 V68 Z"
+              fill="#102f56"
+              stroke="url(#bankNeon)"
+              stroke-width="3"
+              filter="url(#bankGlow)"/>
+
+        <!-- Lock shackle -->
+        <path d="M226 105 V93
+                 C226 75 252 75 252 93 V105"
+              fill="none"
+              stroke="#75eaff"
+              stroke-width="6"
+              stroke-linecap="round"/>
+
+        <!-- Lock body -->
+        <rect x="218" y="101" width="42" height="35"
+              rx="8"
+              fill="url(#bankNeon)"
+              stroke="#d7fbff"
+              stroke-width="1.5"/>
+
+        <circle cx="239" cy="115" r="4" fill="#07172b"/>
+
+        <path d="M239 118 V125"
+              stroke="#07172b"
+              stroke-width="3"
+              stroke-linecap="round"/>
+
+    </svg>
+
+    <span class="bank-particle particle-one"></span>
+    <span class="bank-particle particle-two"></span>
+    <span class="bank-particle particle-three"></span>
+
+</div>
+
 
     </section>
 
@@ -123,8 +225,11 @@ if ($apiResponse !== false) {
     <section class="content-section">
 
         <div class="section-heading">
+
             <div>
-                <h2 class="section-title">Model Performance</h2>
+                <h2 class="section-title">
+                    Model Performance
+                </h2>
 
                 <p class="section-subtitle">
                     Final test evaluation results of the selected machine learning model
@@ -134,7 +239,9 @@ if ($apiResponse !== false) {
             <span class="badge badge-success">
                 Final Test Results
             </span>
+
         </div>
+
 
         <div class="grid-4">
 
@@ -168,6 +275,7 @@ if ($apiResponse !== false) {
 
         </div>
 
+
         <p class="section-subtitle" style="margin-top: 12px;">
             Evaluation metrics are based on the final held-out test dataset.
         </p>
@@ -178,7 +286,8 @@ if ($apiResponse !== false) {
     <!-- ANALYTICS AND SYSTEM STATUS -->
     <section class="grid-2 content-section">
 
-        <!-- ANALYTICS -->
+
+        <!-- FRAUD ANALYTICS -->
         <div class="panel analytics-section">
 
             <div class="section-heading">
@@ -200,6 +309,7 @@ if ($apiResponse !== false) {
             </div>
 
 
+            <!-- CHART LEGEND -->
             <div class="analytics-legend">
 
                 <span>
@@ -215,85 +325,217 @@ if ($apiResponse !== false) {
             </div>
 
 
+            <!-- ANIMATED CHART -->
             <div class="chart-container dashboard-chart">
 
                 <svg
                     viewBox="0 0 600 220"
                     role="img"
-                    aria-label="Illustrative transaction trend chart"
+                    aria-label="Animated illustrative transaction trend chart"
                     preserveAspectRatio="xMidYMid meet"
                 >
 
+                    <defs>
+
+                        <linearGradient
+                            id="legitimateFill"
+                            x1="0"
+                            y1="0"
+                            x2="0"
+                            y2="1"
+                        >
+                            <stop
+                                offset="0%"
+                                stop-color="#3995ff"
+                                stop-opacity=".18"
+                            />
+
+                            <stop
+                                offset="100%"
+                                stop-color="#3995ff"
+                                stop-opacity="0"
+                            />
+
+                        </linearGradient>
+
+                    </defs>
+
+
+                    <!-- GRID LINES -->
                     <g
                         stroke="rgba(148,181,215,0.12)"
                         stroke-width="1"
                     >
+
                         <line x1="35" y1="30" x2="580" y2="30"/>
+
                         <line x1="35" y1="75" x2="580" y2="75"/>
+
                         <line x1="35" y1="120" x2="580" y2="120"/>
+
                         <line x1="35" y1="165" x2="580" y2="165"/>
+
                     </g>
 
 
-                    <!-- Legitimate trend -->
-                    <polyline
+                    <!-- LEGITIMATE AREA -->
+                    <path
+                        class="chart-area"
+                        fill="url(#legitimateFill)"
+                        d="
+                            M35 105
+                            C80 90 90 95 125 82
+                            S185 105 215 94
+                            S275 55 305 52
+                            S365 85 395 75
+                            S455 48 485 60
+                            S545 40 575 35
+                            L575 190 L35 190 Z
+                        "
+                    />
+
+
+                    <!-- LEGITIMATE ANIMATED LINE -->
+                    <path
+                        class="chart-line chart-line-legitimate"
+                        pathLength="1"
                         fill="none"
                         stroke="#3995ff"
                         stroke-width="3.5"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        points="35,105 125,82 215,94 305,52 395,75 485,60 575,35"
-                    />
+                        d="
+                            M35 105
+                            C80 90 90 95 125 82
+                            S185 105 215 94
+                            S275 55 305 52
+                            S365 85 395 75
+                            S455 48 485 60
+                            S545 40 575 35
+                        "
+                    >
+
+                        <animate
+                            attributeName="d"
+                            dur="7s"
+                            repeatCount="indefinite"
+                            values="
+                                M35 105 C80 90 90 95 125 82 S185 105 215 94 S275 55 305 52 S365 85 395 75 S455 48 485 60 S545 40 575 35;
+                                M35 115 C80 75 90 100 125 95 S185 65 215 80 S275 90 305 65 S365 45 395 60 S455 90 485 75 S545 55 575 65;
+                                M35 95 C80 110 90 75 125 88 S185 115 215 100 S275 65 305 80 S365 95 395 70 S455 55 485 68 S545 85 575 45;
+                                M35 105 C80 90 90 95 125 82 S185 105 215 94 S275 55 305 52 S365 85 395 75 S455 48 485 60 S545 40 575 35
+                            "
+                        />
+
+                    </path>
 
 
-                    <!-- Fraudulent trend -->
-                    <polyline
+                    <!-- FRAUDULENT ANIMATED LINE -->
+                    <path
+                        class="chart-line chart-line-fraud"
+                        pathLength="1"
                         fill="none"
                         stroke="#a78bfa"
                         stroke-width="3.5"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        points="35,170 125,150 215,163 305,137 395,155 485,128 575,145"
-                    />
+                        d="
+                            M35 170
+                            C80 155 90 160 125 150
+                            S185 175 215 163
+                            S275 130 305 137
+                            S365 165 395 155
+                            S455 120 485 128
+                            S545 140 575 145
+                        "
+                    >
+
+                        <animate
+                            attributeName="d"
+                            dur="8s"
+                            repeatCount="indefinite"
+                            values="
+                                M35 170 C80 155 90 160 125 150 S185 175 215 163 S275 130 305 137 S365 165 395 155 S455 120 485 128 S545 140 575 145;
+                                M35 160 C80 175 90 145 125 160 S185 140 215 150 S275 165 305 145 S365 130 395 150 S455 155 485 138 S545 160 575 125;
+                                M35 175 C80 145 90 165 125 145 S185 160 215 170 S275 145 305 155 S365 175 395 140 S455 145 485 155 S545 125 575 155;
+                                M35 170 C80 155 90 160 125 150 S185 175 215 163 S275 130 305 137 S365 165 395 155 S455 120 485 128 S545 140 575 145
+                            "
+                        />
+
+                    </path>
 
 
-                    <!-- Legitimate points -->
-                    <g fill="#3995ff">
-                        <circle cx="35" cy="105" r="4"/>
-                        <circle cx="125" cy="82" r="4"/>
-                        <circle cx="215" cy="94" r="4"/>
-                        <circle cx="305" cy="52" r="4"/>
-                        <circle cx="395" cy="75" r="4"/>
-                        <circle cx="485" cy="60" r="4"/>
-                        <circle cx="575" cy="35" r="4"/>
-                    </g>
+                    <!-- BLUE MOVING GLOW POINT -->
+                    <circle
+                        class="chart-glow-point"
+                        r="5"
+                        fill="#3995ff"
+                    >
+
+                        <animateMotion
+                            dur="7s"
+                            repeatCount="indefinite"
+                            path="
+                                M35 105
+                                C80 90 90 95 125 82
+                                S185 105 215 94
+                                S275 55 305 52
+                                S365 85 395 75
+                                S455 48 485 60
+                                S545 40 575 35
+                            "
+                        />
+
+                    </circle>
 
 
-                    <!-- Fraudulent points -->
-                    <g fill="#a78bfa">
-                        <circle cx="35" cy="170" r="4"/>
-                        <circle cx="125" cy="150" r="4"/>
-                        <circle cx="215" cy="163" r="4"/>
-                        <circle cx="305" cy="137" r="4"/>
-                        <circle cx="395" cy="155" r="4"/>
-                        <circle cx="485" cy="128" r="4"/>
-                        <circle cx="575" cy="145" r="4"/>
-                    </g>
+                    <!-- PURPLE MOVING GLOW POINT -->
+                    <circle
+                        class="chart-glow-point"
+                        r="5"
+                        fill="#a78bfa"
+                    >
+
+                        <animateMotion
+                            dur="8s"
+                            repeatCount="indefinite"
+                            path="
+                                M35 170
+                                C80 155 90 160 125 150
+                                S185 175 215 163
+                                S275 130 305 137
+                                S365 165 395 155
+                                S455 120 485 128
+                                S545 140 575 145
+                            "
+                        />
+
+                    </circle>
 
                 </svg>
 
             </div>
 
 
+            <!-- CHART DAYS -->
             <div class="chart-days">
+
                 <span>Mon</span>
+
                 <span>Tue</span>
+
                 <span>Wed</span>
+
                 <span>Thu</span>
+
                 <span>Fri</span>
+
                 <span>Sat</span>
+
                 <span>Sun</span>
+
             </div>
+
 
             <p class="section-subtitle" style="margin-top: 15px;">
                 Illustrative chart only. Live transaction analytics
@@ -323,61 +565,81 @@ if ($apiResponse !== false) {
                 </div>
 
                 <div>
+
                     <strong>
-                        <?= $apiConnected ? 'API Connection Active' : 'API Connection Unavailable' ?>
+                        <?= $apiConnected
+                            ? 'API Connection Active'
+                            : 'API Connection Unavailable' ?>
                     </strong>
 
                     <p class="section-subtitle">
                         <?= htmlspecialchars($apiMessage) ?>
                     </p>
+
                 </div>
 
             </div>
 
 
+            <!-- SYSTEM DETAILS -->
             <div class="system-details">
 
                 <div>
+
                     <span>Dashboard Interface</span>
+
                     <span class="badge badge-success">
                         Loaded
                     </span>
+
                 </div>
 
 
                 <div>
+
                     <span>Fraud Detection API</span>
 
-                    <span class="badge <?= $apiConnected ? 'badge-success' : 'badge-warning' ?>">
+                    <span class="badge <?= $apiConnected
+                        ? 'badge-success'
+                        : 'badge-warning' ?>">
+
                         <?= htmlspecialchars($apiStatus) ?>
+
                     </span>
+
                 </div>
 
 
                 <div>
+
                     <span>ML Model</span>
 
                     <span class="badge badge-info">
                         CatBoostClassifier
                     </span>
+
                 </div>
 
 
                 <div>
+
                     <span>Model Features</span>
 
                     <span class="badge badge-info">
                         51 Features
                     </span>
+
                 </div>
 
 
                 <div>
+
                     <span>Classification Threshold</span>
 
                     <span class="badge badge-info">
                         0.918
                     </span>
+
                 </div>
 
             </div>

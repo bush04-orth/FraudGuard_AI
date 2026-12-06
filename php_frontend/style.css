@@ -2154,3 +2154,814 @@ img, svg, canvas {
         font-size: 32px;
     }
 }
+
+/* =====================================================
+   FRAUDGUARD AI - FINAL DASHBOARD ANIMATIONS
+   Dashboard only
+===================================================== */
+
+/* 1. Background: slow moving blue light */
+body:has(.hero-section)::after {
+    background:
+        radial-gradient(ellipse at 15% 20%,
+            rgba(35, 126, 230, .13), transparent 35%),
+        radial-gradient(ellipse at 85% 75%,
+            rgba(28, 196, 208, .10), transparent 32%),
+        radial-gradient(ellipse at 65% 5%,
+            rgba(57, 149, 255, .10), transparent 38%);
+    background-size: 150% 150%;
+    animation: ambientLight 18s ease-in-out infinite alternate;
+}
+
+@keyframes ambientLight {
+    0%   { background-position: 0% 20%; }
+    50%  { background-position: 100% 70%; }
+    100% { background-position: 20% 100%; }
+}
+
+/* 2. Smooth section entrance */
+.page-content:has(.hero-section) .hero-section,
+.page-content:has(.hero-section) > .content-section,
+.page-content:has(.hero-section) > .grid-2 {
+    animation: dashboardFadeIn .7s ease both;
+}
+
+.page-content:has(.hero-section) > .content-section:nth-of-type(2) {
+    animation-delay: .12s;
+}
+
+.page-content:has(.hero-section) > .grid-2 {
+    animation-delay: .22s;
+}
+
+@keyframes dashboardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(13px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero and shield */
+.page-content:has(.hero-section) .hero-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: rgba(105, 181, 255, .20);
+    background: linear-gradient(
+        110deg,
+        rgba(17, 48, 78, .96),
+        rgba(12, 34, 58, .90)
+    );
+}
+
+.page-content:has(.hero-section) .hero-section::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: 5%;
+    top: -65%;
+    border-radius: 50%;
+    background: rgba(57, 149, 255, .13);
+    filter: blur(45px);
+    z-index: -1;
+}
+
+.page-content:has(.hero-section) .hero-shield {
+    animation: shieldFloat 4s ease-in-out infinite;
+}
+
+.page-content:has(.hero-section) .orbit-one {
+    animation: orbitRotate 22s linear infinite;
+}
+
+.page-content:has(.hero-section) .orbit-two {
+    animation: orbitRotate 30s linear infinite reverse;
+}
+
+@keyframes shieldFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes orbitRotate {
+    to { transform: rotate(360deg); }
+}
+
+/* Metric card hover and glow */
+.page-content:has(.hero-section) .metric-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(18, 36, 59, .98),
+        rgba(15, 29, 49, .98)
+    );
+    border-color: rgba(120, 165, 205, .16);
+    transition: transform .28s ease,
+                border-color .28s ease,
+                box-shadow .28s ease;
+}
+
+.page-content:has(.hero-section) .metric-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(80, 165, 255, .42);
+    box-shadow: 0 12px 30px rgba(25, 105, 190, .16);
+}
+
+.page-content:has(.hero-section) .metric-card .stat-icon {
+    transition: transform .3s ease;
+}
+
+.page-content:has(.hero-section) .metric-card:hover .stat-icon {
+    transform: scale(1.1) rotate(-4deg);
+}
+
+/* Analytics and system panels */
+.page-content:has(.hero-section) .analytics-section,
+.page-content:has(.hero-section) .system-panel {
+    transition: border-color .25s ease,
+                box-shadow .25s ease;
+}
+
+.page-content:has(.hero-section) .analytics-section:hover,
+.page-content:has(.hero-section) .system-panel:hover {
+    border-color: rgba(80, 165, 255, .30);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .22);
+}
+
+/* 3. Graph line drawing and glowing points */
+.page-content:has(.hero-section) .chart-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: chartLineDraw 2.6s ease-out forwards;
+}
+
+.page-content:has(.hero-section) .chart-line-fraud {
+    animation-delay: .55s;
+}
+
+@keyframes chartLineDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+.page-content:has(.hero-section) .chart-area {
+    opacity: 0;
+    animation: chartAreaReveal 1.5s ease 1.8s forwards;
+}
+
+@keyframes chartAreaReveal {
+    to { opacity: 1; }
+}
+
+.page-content:has(.hero-section) .chart-glow-point {
+    filter: drop-shadow(0 0 7px currentColor);
+    animation: chartPointPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes chartPointPulse {
+    0%, 100% { opacity: .55; r: 4; }
+    50% { opacity: 1; r: 6; }
+}
+
+/* =========================================
+   DESKTOP: FIT DASHBOARD IN ONE VIEW
+========================================= */
+
+@media (min-width: 1101px) {
+    .topbar {
+        min-height: 70px;
+        padding: 10px 26px;
+    }
+
+    .page-content:has(.hero-section) {
+        padding: 14px 26px 10px;
+    }
+
+    .page-content:has(.hero-section) .content-section {
+        margin-bottom: 12px;
+    }
+
+    .page-content:has(.hero-section) .hero-section {
+        min-height: 155px;
+        padding: 17px 26px;
+        margin-bottom: 13px;
+        border-radius: 16px;
+    }
+
+    .page-content:has(.hero-section) .hero-label {
+        margin-bottom: 7px;
+        font-size: 8px;
+    }
+
+    .page-content:has(.hero-section) .hero-section h1 {
+        font-size: clamp(25px, 2.2vw, 34px);
+        line-height: 1.13;
+    }
+
+    .page-content:has(.hero-section) .hero-section p {
+        margin: 8px 0 11px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .page-content:has(.hero-section) .hero-visual {
+        width: 125px;
+        height: 125px;
+    }
+
+    .page-content:has(.hero-section) .hero-shield {
+        width: 72px;
+        height: 72px;
+        font-size: 32px;
+        border-radius: 20px;
+    }
+
+    .page-content:has(.hero-section) .hero-orbit.orbit-one {
+        inset: 3px;
+    }
+
+    .page-content:has(.hero-section) .hero-orbit.orbit-two {
+        inset: 19px;
+    }
+
+    .page-content:has(.hero-section) .section-title {
+        margin-bottom: 4px;
+        font-size: 14px;
+    }
+
+    .page-content:has(.hero-section) .section-subtitle {
+        margin-top: 3px;
+        font-size: 9px;
+    }
+
+    .page-content:has(.hero-section) .grid-4 {
+        gap: 12px;
+    }
+
+    .page-content:has(.hero-section) .metric-card {
+        min-height: 112px;
+        padding: 12px 15px;
+        gap: 3px;
+    }
+
+    .page-content:has(.hero-section) .metric-card .stat-icon {
+        width: 27px;
+        height: 27px;
+        font-size: 14px;
+        margin-bottom: 2px;
+    }
+
+    .page-content:has(.hero-section) .metric-card .stat-value {
+        font-size: 22px;
+    }
+
+    .page-content:has(.hero-section) .metric-card .stat-description,
+    .page-content:has(.hero-section) .metric-source {
+        font-size: 8px;
+    }
+
+    .page-content:has(.hero-section) .grid-2 {
+        gap: 13px;
+    }
+
+    .page-content:has(.hero-section) .analytics-section,
+    .page-content:has(.hero-section) .system-panel {
+        padding: 15px 17px;
+    }
+
+    .page-content:has(.hero-section) .analytics-legend {
+        margin: 10px 0 5px;
+        gap: 14px;
+        font-size: 9px;
+    }
+
+    .page-content:has(.hero-section) .dashboard-chart {
+        min-height: 125px;
+        padding-top: 0;
+    }
+
+    .page-content:has(.hero-section) .dashboard-chart svg {
+        max-height: 135px;
+    }
+
+    .page-content:has(.hero-section) .chart-days {
+        margin-top: 0;
+        font-size: 8px;
+    }
+
+    .page-content:has(.hero-section) .system-status {
+        margin-top: 10px;
+    }
+
+    .page-content:has(.hero-section) .system-details {
+        margin-top: 8px;
+    }
+
+    .page-content:has(.hero-section) .system-details > div {
+        padding: 7px 0;
+        font-size: 9px;
+    }
+
+    .page-content:has(.hero-section) .system-panel > .section-subtitle:last-child {
+        margin-top: 8px !important;
+        font-size: 8px;
+    }
+
+    .page-content:has(.hero-section) .badge {
+        padding: 4px 7px;
+        font-size: 8px;
+    }
+
+    .footer {
+        padding: 8px 26px;
+        font-size: 9px;
+    }
+}
+
+/* Tablet and mobile */
+@media (max-width: 1100px) {
+    .page-content:has(.hero-section) .hero-section {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+    .page-content:has(.hero-section) .hero-section {
+        min-height: auto;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body:has(.hero-section)::after,
+    .page-content:has(.hero-section) *,
+    .page-content:has(.hero-section) *::before,
+    .page-content:has(.hero-section) *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   HERO PREMIUM ANIMATION
+========================================= */
+
+.page-content:has(.hero-section) .hero-section {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.page-content:has(.hero-section) .hero-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(105, 181, 255, 0.07),
+        rgba(66, 217, 232, 0.12),
+        transparent
+    );
+    transform: skewX(-18deg);
+    animation: heroLightSweep 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes heroLightSweep {
+    0%, 20% {
+        left: -120%;
+    }
+    65%, 100% {
+        left: 150%;
+    }
+}
+
+.page-content:has(.hero-section) .hero-content,
+.page-content:has(.hero-section) .hero-visual {
+    position: relative;
+    z-index: 1;
+}
+
+.page-content:has(.hero-section) .hero-content {
+    animation: heroContentReveal 1s ease both;
+}
+
+@keyframes heroContentReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Floating shield */
+.page-content:has(.hero-section) .hero-shield {
+    animation: heroShieldFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(57,149,255,.35));
+}
+
+@keyframes heroShieldFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-10px) scale(1.04);
+    }
+}
+
+/* =========================================
+   BLURRED FINTECH BACKGROUND IMAGE
+========================================= */
+
+body:has(.hero-section)::before {
+    background-image:
+        linear-gradient(
+            rgba(5, 15, 29, .78),
+            rgba(5, 15, 29, .88)
+        ),
+        url("assets/images/fintech-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(7px);
+    transform: scale(1.04);
+    opacity: .65;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .page-content:has(.hero-section) .hero-section::after,
+    .page-content:has(.hero-section) .hero-content,
+    .page-content:has(.hero-section) .hero-shield {
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   FRAUDGUARD AI - ANIMATED BACKGROUND
+   No image file required
+========================================= */
+
+body:has(.hero-section)::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 15% 25%,
+            rgba(27, 115, 220, .25),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 80% 35%,
+            rgba(25, 194, 213, .16),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 55% 85%,
+            rgba(93, 75, 210, .15),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(40, 130, 255, .12),
+            transparent 25%
+        );
+
+    background-size: 180% 180%;
+    filter: blur(45px);
+    animation: backgroundFlow 18s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundFlow {
+    0% {
+        background-position: 0% 20%;
+        transform: scale(1);
+    }
+
+    50% {
+        background-position: 100% 60%;
+        transform: scale(1.08);
+    }
+
+    100% {
+        background-position: 25% 100%;
+        transform: scale(1.02);
+    }
+}
+
+/* Floating light orbs inside hero */
+.page-content:has(.hero-section) .hero-section::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: 10%;
+    top: -65px;
+    border-radius: 50%;
+    background: rgba(48, 145, 255, .18);
+    filter: blur(55px);
+    pointer-events: none;
+    animation: heroOrb 7s ease-in-out infinite alternate;
+}
+
+@keyframes heroOrb {
+    from {
+        transform: translate(0, 0);
+        opacity: .45;
+    }
+
+    to {
+        transform: translate(-65px, 45px);
+        opacity: .9;
+    }
+}
+
+/* Hero light sweep */
+.page-content:has(.hero-section) .hero-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 55%;
+    height: 100%;
+    pointer-events: none;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(100, 190, 255, .10),
+        rgba(66, 217, 232, .15),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    animation: heroLightSweep 9s ease-in-out infinite;
+}
+
+@keyframes heroLightSweep {
+    0%, 25% {
+        left: -100%;
+    }
+
+    75%, 100% {
+        left: 150%;
+    }
+}
+
+/* Keep hero content above effects */
+.page-content:has(.hero-section) .hero-content,
+.page-content:has(.hero-section) .hero-visual {
+    position: relative;
+    z-index: 2;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body:has(.hero-section)::before,
+    .page-content:has(.hero-section) .hero-section::before,
+    .page-content:has(.hero-section) .hero-section::after {
+        animation: none !important;
+    }
+}
+
+/* ==========================================
+   NEON BANKING HERO - FRAUDGUARD AI
+========================================== */
+
+.page-content:has(.hero-section) .hero-section {
+    background:
+        radial-gradient(ellipse at 85% 50%,
+            rgba(0, 183, 255, .20), transparent 40%),
+        radial-gradient(ellipse at 65% 100%,
+            rgba(132, 65, 255, .16), transparent 40%),
+        linear-gradient(110deg,
+            #07182d,
+            #0b2443 55%,
+            #101b3c);
+
+    border: 1px solid rgba(57, 190, 255, .42);
+
+    box-shadow:
+        0 0 18px rgba(0, 145, 255, .12),
+        inset 0 0 35px rgba(57, 149, 255, .08);
+}
+
+/* Neon heading */
+.page-content:has(.hero-section) .hero-section h1 span {
+    background: linear-gradient(
+        90deg,
+        #42d9e8,
+        #3995ff,
+        #bd83ff,
+        #42d9e8
+    );
+
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: neonTextFlow 5s linear infinite;
+}
+
+@keyframes neonTextFlow {
+    to {
+        background-position: 250% center;
+    }
+}
+
+/* Bank illustration area */
+.page-content:has(.hero-section) .bank-visual {
+    position: relative;
+    width: 300px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+/* Glowing aura */
+.bank-glow {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 180, 255, .30),
+        rgba(125, 65, 255, .13) 45%,
+        transparent 72%
+    );
+    filter: blur(15px);
+    animation: bankAuraPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes bankAuraPulse {
+    from {
+        transform: scale(.8);
+        opacity: .5;
+    }
+    to {
+        transform: scale(1.25);
+        opacity: 1;
+    }
+}
+
+/* Floating bank building */
+.bank-illustration {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: bankFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(57, 149, 255, .38));
+}
+
+@keyframes bankFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* Rotating neon rings */
+.bank-orbit {
+    position: absolute;
+    width: 245px;
+    height: 95px;
+    border: 1px solid rgba(66, 217, 232, .65);
+    border-radius: 50%;
+    transform: rotate(-22deg);
+    box-shadow:
+        0 0 8px rgba(66, 217, 232, .3),
+        inset 0 0 8px rgba(66, 217, 232, .15);
+}
+
+.bank-orbit-one {
+    animation: bankOrbit 8s linear infinite;
+}
+
+.bank-orbit-two {
+    width: 270px;
+    height: 115px;
+    border-color: rgba(167, 139, 250, .65);
+    transform: rotate(28deg);
+    animation: bankOrbit 11s linear infinite reverse;
+}
+
+@keyframes bankOrbit {
+    to {
+        rotate: 360deg;
+    }
+}
+
+/* Floating neon particles */
+.bank-particle {
+    position: absolute;
+    z-index: 3;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #42d9e8;
+    box-shadow: 0 0 12px 3px #3995ff;
+    animation: particleFloat 3s ease-in-out infinite alternate;
+}
+
+.particle-one {
+    top: 25px;
+    left: 35px;
+}
+
+.particle-two {
+    right: 20px;
+    top: 65px;
+    background: #bd83ff;
+    box-shadow: 0 0 12px 3px #a78bfa;
+    animation-delay: .8s;
+}
+
+.particle-three {
+    bottom: 20px;
+    left: 100px;
+    animation-delay: 1.4s;
+}
+
+@keyframes particleFloat {
+    from {
+        transform: translateY(8px) scale(.7);
+        opacity: .4;
+    }
+    to {
+        transform: translateY(-12px) scale(1.4);
+        opacity: 1;
+    }
+}
+
+/* Neon CTA button */
+.page-content:has(.hero-section) .hero-section .btn-primary {
+    box-shadow:
+        0 0 12px rgba(57, 149, 255, .35),
+        0 0 25px rgba(66, 217, 232, .12);
+    transition: all .3s ease;
+}
+
+.page-content:has(.hero-section) .hero-section .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 15px rgba(66, 217, 232, .65),
+        0 0 35px rgba(57, 149, 255, .4);
+}
+
+/* Responsive illustration */
+@media (max-width: 1100px) {
+    .page-content:has(.hero-section) .bank-visual {
+        width: 220px;
+        height: 165px;
+    }
+
+    .bank-orbit {
+        width: 190px;
+        height: 75px;
+    }
+}
+
+@media (max-width: 650px) {
+    .page-content:has(.hero-section) .bank-visual {
+        width: 170px;
+        height: 130px;
+        margin: 15px auto 0;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .bank-illustration,
+    .bank-glow,
+    .bank-orbit,
+    .bank-particle,
+    .page-content:has(.hero-section) .hero-section h1 span {
+        animation: none !important;
+    }
+}
