@@ -35,3 +35,7 @@ python_api/data/
 
 # Old application backups
 python_api/app_backup*.py
+
+# Old frontend backups
+php_frontend/*backup*
+php_frontend/*before*
